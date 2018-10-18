@@ -24,3 +24,14 @@ for(;j<=n;j++)
 }
 ````
 **MergeSort**
+Algoritmo ricorsivo basato sulla strategia Dividi et impera.
+Il tempo impiegato è O(nlogn).
+````
+MergeSort(l,h){
+ if(l<h){
+   mid=(l+h)/2;
+   MergeSort(l,mid); // impiega un tempo T(n/2)
+   MergeSort(mid+1,h); // impiega un tempo T(n/2)
+   Merge(l,mid,h); //impiega un tempo n
+ }
+}   
