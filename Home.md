@@ -1,7 +1,7 @@
 # Algoritmi
 ## Merge
 Dati due array ordinati A (di lunghezza m) e B (di lunghezza n) viene creato un terzo array C contenente i due array in ordine. 
-Il tempo che occorre è O(m+n).
+## Il tempo che occorre è O(m+n).
 ````
 Merge(A,B,m,n){
 
