@@ -80,5 +80,11 @@ MM(A,B){
  sia C una matrice n x n
  if(n==1)
   C11= a11 * b11
- else suddividi
+ else suddividi A B C 
+  C11= MM(A11,B11)+ MM(A12,B21);
+  C12= MM(A11,B12)+ MM(A12,B22);
+  C21= MM(A21,B11)+ MM(A22,B21);
+  C22= MM(A21,B12)+ MM(A22,B22);
+return C
  }
+````
