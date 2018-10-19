@@ -63,3 +63,22 @@ Partition(l,h){
 }
 ````
 Il Quicksort impiega nel caso migliore e medio un tempo O(nlogn) mentre per il caso peggiore è O(n^2)
+````
+QuickSort(l,h){
+ if(l<h){
+ j= Partition(l,h);
+ QuickSort(l,j);
+ QuickSort(j+1,h);
+ }
+}
+````
+## Strassen's Algorithm
+Moltiplicazione matriciale  
+````
+MM(A,B){
+ N=a.rows
+ sia C una matrice n x n
+ if(n==1)
+  C11= a11 * b11
+ else suddividi
+ }
