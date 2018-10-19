@@ -24,7 +24,8 @@ for(;j<=n;j++)
  C[k++]=B[j];
 }
 ````
-**MergeSort**.
+**MergeSort**
+
 Algoritmo ricorsivo basato sulla strategia Dividi et impera.
 Il tempo impiegato è O(nlogn).
 ````
