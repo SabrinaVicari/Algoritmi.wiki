@@ -61,3 +61,5 @@ Partition(l,h){
  swap(A[l],A[j]);
  return j;
 }
+````
+Il Quicksort impiega nel caso migliore e medio un tempo O(nlogn) mentre per il caso peggiore è O(n^2)
