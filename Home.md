@@ -118,4 +118,23 @@ Max_Heapify(A,i){
   Max_Heapify(A.massimo);
 {
 ````
-
+## Costruire un heap
+Utilizzo Max_Heapify per convertire array A[1...n] con A.length in max_heap
+````
+Build_Max_Heap(A){
+ A.heap_size=A.length;
+ for i=[A.length/2] down to 1
+  Max_Heapify(A,i);
+}
+````
+## HeapSort
+````
+HeapSort(A){
+ Build_Max_Heap(A)
+ for i=A.length down to 2{
+   scambia(A[1], A[i]);
+   A.heapsize=A.heapsize-1;//cancello dall'heap ultimo elemento
+   Max_Heapify(A,1);
+ }
+}
+````
