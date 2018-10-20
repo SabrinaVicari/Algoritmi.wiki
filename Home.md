@@ -138,3 +138,35 @@ HeapSort(A){
  }
 }
 ````
+## Maximum
+Restituisce elemento con chiave più grande.
+````
+Maximum(S){
+ return A[i];
+}
+````
+## Extract_Max
+Rimuove e restituisce l'elemento di S con chiave più alta.
+````
+Extract_Max(S){
+ if (A.heap_size<1)
+  errore
+ max=A[1];
+ A[1]=A[A.heap_size];
+ A.heap_size=A.heap_size-1;
+ Max_Heapify(A,1);
+ return max;
+}
+````
+## Heap_Increase_Key
+Aumenta il valore della chiave dell'elemento x a un nuovo valore k che si suppone sia almeno grande quanto il valore corrente della chiave di x.
+````
+Heap_Increase_Key(A,i,key){
+ if(key<A[i])
+  errore
+ A[i]=key
+ while(i>1 && A[Parent(i)]<A[i])
+  scambia (A[i],A[Parent(i)])
+  i=Parent(i);
+}
+````
