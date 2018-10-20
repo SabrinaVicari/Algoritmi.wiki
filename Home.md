@@ -115,6 +115,7 @@ for i=1 to d
 
 ````
 ## BucketSort
+Tempo di esecuzione medio O(n), è un algoritmo veloce perchè fa un'ipotesi sull'input 
 ````
 BucketSort(A){
  //sia B[0...n-1] un nuovo array
