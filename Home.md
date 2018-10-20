@@ -99,3 +99,5 @@ Greedy(a,n){
   }
 }
 ````
+# Heap
+Un heap può essere min-heap o max-heap. La proprietà del min-heap è che la radice contiene il valore minore, nel max-heap il valore di un nodo è al massimo il valore di suo padre. 
