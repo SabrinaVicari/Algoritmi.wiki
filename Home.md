@@ -89,6 +89,7 @@ return C
  }
 ````
 ## Counting Sort
+A è l'array di input quello da ordinare, B quello di output che sarà ordinato, C è l'array medio che serve per ordinare A. k è uguale al numero massimo presente nell'array A. Impiega un tempo O(n)
 ````
 CountingSort(A,B,k){
  //Sia C[0..k] un nuovo array
@@ -104,6 +105,11 @@ CountingSort(A,B,k){
     B[C[A[j]]]=A[j];
     C[A[j]]=C[A[j]]-1;
 }
+````
+## Radix Sort
+Per ordinare le schede perforate. Vengono ordinate secondo la cifra meno significativa, combinate in un unico mazzo.
+````
+
 ````
 # Greedy Method
 Esiste una sola soluzione ottimale per un problema, se input è fattibile viene incluso nella soluzione
