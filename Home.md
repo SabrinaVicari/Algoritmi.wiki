@@ -101,3 +101,21 @@ Greedy(a,n){
 ````
 # Heap
 Un heap può essere min-heap o max-heap. La proprietà del min-heap è che la radice contiene il valore minore, nel max-heap il valore di un nodo è al massimo il valore di suo padre. 
+## Max_Heapify
+Si assume che A[i] possa essere più piccolo dei suoi figli violando la proprietà del max_heap, con questo algoritmo la proprietà viene rispettata.
+````
+Max_Heapify(A,i){
+ l=Left(i);
+ r=right(i);
+ if (l<=A.heap_size && A[l]>A[i])
+  massimo=l;
+ else 
+  massimo=i;
+ if (r<=A.heap_size && A[r]>A[massimo])
+  massimo=r;
+ if (massimo=!i)
+  scambia(A[i],A[massimo]);
+  Max_Heapify(A.massimo);
+{
+````
+
