@@ -88,3 +88,14 @@ MM(A,B){
 return C
  }
 ````
+# Greedy Method
+Esiste una sola soluzione ottimale per un problema, se input è fattibile viene incluso nella soluzione
+````
+Greedy(a,n){
+ for i=1 to n do{
+  x=Select(a);
+  Fattibile(x) then
+   Soluzione=Soluzione + x;
+  }
+}
+````
