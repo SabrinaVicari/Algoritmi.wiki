@@ -88,6 +88,23 @@ MM(A,B){
 return C
  }
 ````
+## Counting Sort
+````
+CountingSort(A,B,k){
+ //Sia C[0..k] un nuovo array
+ for(i=0 to k)
+   C[i]=0;
+ for(j=1 to A.length)
+   C[A[j]]=C[A[j]]+1
+   //Ora C[i] contiene il numero di elementi uguali a i
+  for(i=1 to k)
+    C[i]=C[i]+C[i-1];
+    //C[i] contiene il numero di elementi minori o uguali a i
+  for(j=A.length)downto 1
+    B[C[A[j]]]=A[j];
+    C[A[j]]=C[A[j]]-1;
+}
+````
 # Greedy Method
 Esiste una sola soluzione ottimale per un problema, se input è fattibile viene incluso nella soluzione
 ````
