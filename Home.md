@@ -109,7 +109,24 @@ CountingSort(A,B,k){
 ## Radix Sort
 Per ordinare le schede perforate. Vengono ordinate secondo la cifra meno significativa, combinate in un unico mazzo.
 ````
+Radix_Sort(A,d)
+for i=1 to d
+ //usa ordinamento stabile per ordinare array A sulla cifra i
 
+````
+## BucketSort
+````
+BucketSort(A){
+ //sia B[0...n-1] un nuovo array
+ n=A.length
+ for(i=0 to n-1)
+   //crea una lista vuota B[i]
+ for(i=1 to n)
+   //inserisce A[i] nella lista B[nA[i]]
+ for(i=0 to n-1)
+   //ordina la lista B[i] con insertion_sort
+ //concatena ordinatamente le liste B[0],B[1],...,B[n-1]
+}
 ````
 # Greedy Method
 Esiste una sola soluzione ottimale per un problema, se input è fattibile viene incluso nella soluzione
