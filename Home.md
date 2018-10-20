@@ -102,7 +102,7 @@ Greedy(a,n){
 # Heap
 Un heap può essere min-heap o max-heap. La proprietà del min-heap è che la radice contiene il valore minore, nel max-heap il valore di un nodo è al massimo il valore di suo padre. 
 ## Max_Heapify
-Si assume che A[i] possa essere più piccolo dei suoi figli violando la proprietà del max_heap, con questo algoritmo la proprietà viene rispettata.
+Si assume che A[i] possa essere più piccolo dei suoi figli violando la proprietà del max_heap, con questo algoritmo la proprietà viene rispettata. Il tempo di esecuzione è O(lgn).
 ````
 Max_Heapify(A,i){
  l=Left(i);
@@ -119,7 +119,7 @@ Max_Heapify(A,i){
 {
 ````
 ## Costruire un heap
-Utilizzo Max_Heapify per convertire array A[1...n] con A.length in max_heap
+Utilizzo Max_Heapify per convertire array A[1...n] con A.length in max_heap. Il tempo di esecuzione è O(nlogn). 
 ````
 Build_Max_Heap(A){
  A.heap_size=A.length;
@@ -128,6 +128,7 @@ Build_Max_Heap(A){
 }
 ````
 ## HeapSort
+Il tempo di esecuzione è O(nlogn).
 ````
 HeapSort(A){
  Build_Max_Heap(A)
@@ -146,7 +147,7 @@ Maximum(S){
 }
 ````
 ## Extract_Max
-Rimuove e restituisce l'elemento di S con chiave più alta.
+Rimuove e restituisce l'elemento di S con chiave più alta. Il tempo di esecuzione è O(lgn).
 ````
 Extract_Max(S){
  if (A.heap_size<1)
@@ -159,7 +160,7 @@ Extract_Max(S){
 }
 ````
 ## Heap_Increase_Key
-Aumenta il valore della chiave dell'elemento x a un nuovo valore k che si suppone sia almeno grande quanto il valore corrente della chiave di x.
+Aumenta il valore della chiave dell'elemento x a un nuovo valore k che si suppone sia almeno grande quanto il valore corrente della chiave di x. Il tempo di esecuzione è O(lgn).
 ````
 Heap_Increase_Key(A,i,key){
  if(key<A[i])
