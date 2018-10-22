@@ -290,4 +290,20 @@ La situazione ideale si chiama **hashing uniforme** (la chiave ha la stessa prob
 * **Ispezione lineare**: h(k,i) = (h'(k)+ h*i) mod m. L'algoritmo procede cerca sempre di inserire nella cella libera successiva, se è occupata in quella dopo e così via. Facile da implementare, ma presenta un problema noto come **addensamento primario** ossia, si formano lunghe file di celle occupate che aumentano il tempo medio di ricerca.
 * **Ispezione quadratica**: h(k,i) = (h'(k)+h*i^2) mod m. L'algoritmo inserisce ogni h * i^2 questo elimina il problema di addensamento primario. Si può generare **addensamento secondario**. Un altro problema è che la sequenza risultante non è una permutazione, si potrebbero visitare caselle già viste.
 * **Doppio hashing** h(k,i)= (h1(k) + i * h2(k)) mod m. Ho due funzioni prima ispezione (h1) e offset delle ispezioni successive (h2), ci sono massimo m^2 ispezioni distinte. La permutazione è completa se h2(k) è primo con m.
+````
+int scan (item k, boolean insert){
+ int c<-m; //serve per conservare posizione primo elemento deleted, metto m per indicare che non ce ne sono
+ int i<-0; //indice di ispezione
+ int j<-H(k); //funzione
+ while (K[j]!= k && K[j]!= NULL && i<m) do{ //Il ciclo continua finchè non trovo il valore cercato esco dal ciclo se ho trovato la chiave o trovato posizione NULL o DELETED
+  if (K[j] = DELETED && c=m) then // se trovo valore DELETED e non ne avevo ancora trovati 
+    c<-j; // la posizione è aggiornata al nuovo elemento DELETED trovato
+  j<-(j+H'(k)) mod m; // calcolo prossima casella da guardare sommo continuamente H'(k)
+  i<-i+1; //incremento indice di ispezione
+ }
+ if (insert && K[j] != k && c<m then) //Se devo inserire, non ho trovato la chiave, ma ho trovato valore DELETED metto in j la posizione c(dove ho DELETED) 
+   j<-c;
+ return j;
+}
+````
  
