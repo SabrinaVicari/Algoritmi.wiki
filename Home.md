@@ -246,4 +246,12 @@ ricerca elemento con chiave k nella lista T[h(k)]
 Chained_Hash_Delete(T,x){
 cancella x dalla lista T[h(x.key)]
 }
+````
+Nel caso peggiore la ricerca è uguale  a O(n). Supponiamo che **un elemento abbia la stessa probabilità di essere mandato in una qualsiasi delle m celle, indipendentemente dalla cella cui viene mandata qualsiasi altra chiave** questa ipotesi è detta **hashing uniforme semplice**.
 
+## Funzioni hash
+### Caratteristiche
+Una buona funzione hashing soddisfa l'ipotesi dell'hashing uniforme semplice. La maggior parte delle funzioni hash suppone che l'universo delle chiavi sia l'insieme di numeri naturali, quindi se una chiave non è un numero naturale si trova un metodo per interpretarla come tale.
+* **Metodo della Divisione** h(k) = k mod m, si prende il resto tra la chiave k e m la dimensione della tavola hash. Se utilizziamo questo metodo evitiamo valori come la potenza di 2.
+* **Metodo della Moltiplicazione** h(k) = |m(k A mod 1)| dove k A mod 1 rappresenta kA - |kA|. In questo modo il valore di m non è critico come nel metodo della divisione. Scegliamo m come una potenza di 2, A è un valore simile a (rad5 - 1)/2.
+* **Hashing Universale** viene scelta casualmente una funzione hash in una classe di funzioni, così facendo l'algoritmo può comportarsi diversamente ogni volta che viene eseguito anche con lo stesso input, questo garantisce buone prestazioni nel caso medio.
