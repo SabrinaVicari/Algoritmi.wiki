@@ -315,12 +315,18 @@ Item lookup(Item k){
 }
 
 insert (item k, item v){
- int i<-scan(k, true)
- if K[i] = NULL || K[i] = DELETED || K[i]=k then
-   K[i]<-k;
-   V[i]<-v
+ int i<-scan(k, true);// la scan mi ritorna la posizione della chiave
+ if K[i] = NULL || K[i] = DELETED || K[i]=k then // Se K[i] ha NULL DELETED o ho trovato la chiave che sto cercando
+   K[i]<-k; //inserisco chiave in i
+   V[i]<-v; //inserisco chiave in i
  else
    //errore tab hash piena
+}
+
+remove(item k){
+ int i<-scan(k, false);
+ if(K[i]=k) then
+   K[i]<-DELETED
 }
 ````
  
