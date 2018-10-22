@@ -287,5 +287,5 @@ return NULL;
 Per la funzione di delete il problema è che non è possibile marcare la cella vuota con la costante NULL, potrebbe essere una soluzione registrarvi il valore speciale DELETED.
 La situazione ideale si chiama **hashing uniforme** (la chiave ha la stessa probabilità di avere come sequenza di ispezione una qualsiasi delle m permutazioni di 0...m-1)
 ### Tecniche per calcolare sequenze di ispezione richieste dall'indirizzamento aperto
-* **Ispezione lineare**: h(k,i) = (h'(k)+ h*i) mod m. Facile da implementare, ma presenta un problema noto come **addensamento primario** ossia, si formano lunghe file di celle occupate che aumentano il tempo medio di ricerca.
-* **Ispezione quadratica**: h(k,i) = (h'(k)+h*i^2) mod m. Per rompere l'addensamento primario. Si può generare **addensamento secondario**
+* **Ispezione lineare**: h(k,i) = (h'(k)+ h*i) mod m. L'algoritmo procede cerca sempre di inserire nella cella libera successiva, se è occupata in quella dopo e così via. Facile da implementare, ma presenta un problema noto come **addensamento primario** ossia, si formano lunghe file di celle occupate che aumentano il tempo medio di ricerca.
+* **Ispezione quadratica**: h(k,i) = (h'(k)+h*i^2) mod m. L'algoritmo inserisce ogni h * i^2 questo elimina il problema di addensamento primario. Si può generare **addensamento secondario**.
