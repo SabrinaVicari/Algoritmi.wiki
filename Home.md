@@ -212,3 +212,38 @@ Heap_Increase_Key(A,i,key){
   i=Parent(i);
 }
 ````
+# Hashing
+Il tempo per cercare un elemento nella tavola hash è nel caso peggiore O(n) mentre nel caso medio O(1).
+## Indirizzamento diretto
+Funziona bene quando l'universo delle chiavi è molto piccolo, si utilizza una tavola a indirizzamento diretto(array) dove ogni posizione corrisponde a una chiave nell'universo U. Se l'universo delle chiavi è troppo grande memorizzare la tavola è impossibile (considerando la normale memoria di un calcolatore).
+````
+Direct_Address_Search(T,k){
+return T[k]
+}
+
+Direct_Address_Insert(T,x){
+T[x.key]=x;
+}
+
+Direct_Address_Delete(T,x){
+T[x.key]=NULL;
+}
+````
+## Tavole hash
+Con l'hashing l'elemento è memorizzato nella cella h(k), viene utilizzata una funzione hash h per calcolare la cella dalla chiave k. La dimensione della tavola hash è più piccola di |U|, quindi il problema che si poneva prima con le tavole a indirizzamento diretto non è più presente. Il compito della funzione hash è di ridurre l'intervallo degli indici, quindi la dimensione dell'array. **Tuttavia può accadere che due chiavi vengano memorizzate nella stessa cella (COLLISIONE)**. Non è possibile evitare collisioni poichè U > m, per diminuire la probabilità che ci siano occorre usare una funzione apparentemente casuale.
+
+### Risoluzione collisioni tramite CONCATENAMENTO
+Tutti gli elementi associati a una stessa cella sono posti in una lista concatenata.
+````
+Chained_Hash_Insert(T,x){
+inserisce x in testa alla lista T[h(x.key)] 
+}
+
+Chained_Hash_Search(T,k){
+ricerca elemento con chiave k nella lista T[h(k)]
+}
+
+Chained_Hash_Delete(T,x){
+cancella x dalla lista T[h(x.key)]
+}
+
