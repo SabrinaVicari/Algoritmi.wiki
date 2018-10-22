@@ -287,4 +287,4 @@ return NULL;
 Per la funzione di delete il problema è che non è possibile marcare la cella vuota con la costante NULL, potrebbe essere una soluzione registrarvi il valore speciale DELETED.
 ### Tecniche per calcolare sequenze di ispezione richieste dall'indirizzamento aperto
 * **Ispezione lineare**: h(k,i) = (h'(k)+i) mod m. Facile da implementare, ma presenta un problema noto come **addensamento primario** ossia, si formano lunghe file di celle occupate che aumentano il tempo medio di ricerca.
-* **Ispezione quadratica**
+* **Ispezione quadratica**: h(k,i) = (h'(k)+c1i+c2i^2) mod m. 
