@@ -255,3 +255,20 @@ Una buona funzione hashing soddisfa l'ipotesi dell'hashing uniforme semplice. La
 * **Metodo della Divisione** h(k) = k mod m, si prende il resto tra la chiave k e m la dimensione della tavola hash. Se utilizziamo questo metodo evitiamo valori come la potenza di 2.
 * **Metodo della Moltiplicazione** h(k) = |m(k A mod 1)| dove k A mod 1 rappresenta kA - |kA|. In questo modo il valore di m non è critico come nel metodo della divisione. Scegliamo m come una potenza di 2, A è un valore simile a (rad5 - 1)/2.
 * **Hashing Universale** viene scelta casualmente una funzione hash in una classe di funzioni, così facendo l'algoritmo può comportarsi diversamente ogni volta che viene eseguito anche con lo stesso input, questo garantisce buone prestazioni nel caso medio.
+### Progettare una classe universale di funzioni hash
+
+## Indirizzamento aperto
+Tutti gli elementi vengono memorizzati nella tavola hash stessa, il vantaggio è il non utilizzo di puntatori, che libera parte della memoria consentendo la presenza di più celle, riducendo il numero di collisioni e accelerando le operazioni di ricerca.
+````
+Hash_insert(T,k){
+i=0;
+repeat;
+ j=h(k,i);
+ if(T[j]==NULL)
+   T[j]=k;
+   return j;
+ else i=i+1
+until i==m
+error "overflow della tavola hash"
+}
+````
