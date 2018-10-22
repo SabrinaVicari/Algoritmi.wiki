@@ -271,4 +271,16 @@ repeat;
 until i==m
 error "overflow della tavola hash"
 }
+
+Hash_Search(T,k){
+i=0;
+repeat;
+ j=h(k,i);
+ if(T[j]==k)
+   return j;
+ i=i+1
+until T[j]==NULL or i==m
+return NULL;
+}
+
 ````
