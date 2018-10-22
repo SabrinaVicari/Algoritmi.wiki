@@ -291,9 +291,9 @@ La situazione ideale si chiama **hashing uniforme** (la chiave ha la stessa prob
 * **Ispezione quadratica**: h(k,i) = (h'(k)+h*i^2) mod m. L'algoritmo inserisce ogni h * i^2 questo elimina il problema di addensamento primario. Si può generare **addensamento secondario**. Un altro problema è che la sequenza risultante non è una permutazione, si potrebbero visitare caselle già viste.
 * **Doppio hashing** h(k,i)= (h1(k) + i * h2(k)) mod m. Ho due funzioni prima ispezione (h1) e offset delle ispezioni successive (h2), ci sono massimo m^2 ispezioni distinte. La permutazione è completa se h2(k) è primo con m.
 ````
-int scan (item k, boolean insert){
+int scan (item k, boolean insert){ //cerco k, insert-->considero se sto inserendo o no
  int c<-m; //serve per conservare posizione primo elemento deleted, metto m per indicare che non ce ne sono
- int i<-0; //indice di ispezione
+ int i<-0; //indice di ispezione serve per DELETED ma anche per controllare di fare il ciclo max m volte
  int j<-H(k); //funzione
  while (K[j]!= k && K[j]!= NULL && i<m) do{ //Il ciclo continua finchè non trovo il valore cercato esco dal ciclo se ho trovato la chiave o trovato posizione NULL o DELETED
   if (K[j] = DELETED && c=m) then // se trovo valore DELETED e non ne avevo ancora trovati 
