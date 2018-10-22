@@ -305,5 +305,22 @@ int scan (item k, boolean insert){ //cerco k, insert-->considero se sto inserend
    j<-c;
  return j;
 }
+
+Item lookup(Item k){
+ int i<-scan(k,false);// la scan mi ritorna la posizione della chiave
+ if K[i] = k then //se la posizione contiene la chiave k
+   return V[i]// ritorno chiave
+ else
+   return NULL
+}
+
+insert (item k, item v){
+ int i<-scan(k, true)
+ if K[i] = NULL || K[i] = DELETED || K[i]=k then
+   K[i]<-k;
+   V[i]<-v
+ else
+   //errore tab hash piena
+}
 ````
  
