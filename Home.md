@@ -329,4 +329,40 @@ remove(item k){
    K[i]<-DELETED
 }
 ````
+
+# Alberi
+## DFS (visità in profondità)
+Con stack, visita ricorsivamente ogni sottoalbero
+````
+dfs(tree t){
+  //pre_order visit
+  dfs(t.left())
+  //in_order visit
+  dfs(t.right())
+  //post_order visit
+}
+
+int count(Tree t){
+if (t==null)
+   return 0;
+else 
+   int left =count(t.left());
+   int right = count(t.right());
+   return left+right+1;
+}
+
+int printExp(Tree t){
+ if (t.left()==null && t.right()==null)
+   print t.read()
+ else
+   print (
+   printExp(t.left())
+   print t.read()
+   printExp(t.right())
+   print )
+}
+````
+## BFS (visità in ampiezza)
+Con queue, visito ogni livello
+
  
