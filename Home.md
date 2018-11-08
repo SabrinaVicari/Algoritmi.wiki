@@ -364,5 +364,20 @@ int printExp(Tree t){
 ````
 ## BFS (visità in ampiezza)
 Con queue, visito ogni livello
-
+````
+bfs(tree t){
+Queue q<--queue() //genero coda
+q.enqueue(t) //inserisco radice
+while (!(q.isempty())){// finchè coda non vuota
+ tree u<--q.dequeue() // estraggo nodo da coda
+ //visito per livelli nodo u
+ print u
+ u<--u.leftmostChild() //visito figli
+ while u ! null {
+   q.enqueue(u)
+   u<--u.rightSibiling()
+ }
+}
+}
+````
  
